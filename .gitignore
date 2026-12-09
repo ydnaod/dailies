@@ -1,0 +1,28 @@
+# Your projects, media and renders never belong in git
+projects/
+capture/
+models/
+# Style sample stills are frames of real videos: keep them local
+styles/*/samples/
+*.mp4
+*.mov
+*.m4v
+*.mkv
+*.webm
+*.wav
+*.mp3
+*.m4a
+*.aac
+*.bin
+*.gguf
+
+# Local settings and secrets
+dailies.config.json
+.env
+.env.*
+.claude/settings.local.json
+CLAUDE.local.md
+
+node_modules/
+.DS_Store
+*.log

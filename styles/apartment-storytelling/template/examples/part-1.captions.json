@@ -1,0 +1,147 @@
+{
+ "_how": "FINAL 4K = the approved V4 (hard-cut style) with two fixes: cue 35 'with my full-time job' lowered from y 300 to the lane just above his hair in the office shot; cue 14 'to unpack' set in the large 150 px Bodoni of the apartment beat (style bigw, y 900). All numbers stay in the 1080x1920 design space; 'render_scale': 2 rasterises captions at 2x onto the native 2160x3840 source (no upscaling of a preview). Audio = the V4 AAC, stream-copied. Run: python render_final_4k.py",
+ "source": "../part-1-pre-captions-music.mp4",
+ "output": "../part-1-captions-music-final-4k.mp4",
+ "fps": 24,
+ "size": [
+  1080,
+  1920
+ ],
+ "style": {
+  "body": {
+   "font": "/System/Library/Fonts/HelveticaNeue.ttc",
+   "index": 1,
+   "px": 54,
+   "tracking_em": -0.04,
+   "leading": 62
+  },
+  "accent": {
+   "font": "/System/Library/Fonts/HelveticaNeue.ttc",
+   "index": 4,
+   "px": 124,
+   "tracking_em": -0.01,
+   "leading": 112,
+   "motion_frames": 5,
+   "rise_px": 70
+  },
+  "red": {
+   "font": "/System/Library/Fonts/Supplemental/Bodoni 72.ttc",
+   "index": 2,
+   "px": 150,
+   "tracking_em": -0.012,
+   "leading": 140,
+   "glow_rgb": [
+    255,
+    18,
+    36
+   ],
+   "tight_blur": 6,
+   "tight_gain": 2.5,
+   "mid_blur": 18,
+   "mid_gain": 1.5,
+   "spill_blur": 64,
+   "spill_gain": 1.9,
+   "spill_max": 0.62,
+   "bloom_frames": 5
+  },
+  "white": "#FFFFFF",
+  "butter": "#FFEC80",
+  "halo": {
+   "wide_em": 0.13,
+   "core_em": 0.04,
+   "max_alpha": 0.8
+  },
+  "crf": 17,
+  "audio_bitrate": "256k",
+  "uh": {
+   "font": "/System/Library/Fonts/HelveticaNeue.ttc",
+   "index": 3,
+   "px": 58,
+   "tracking_em": -0.02,
+   "leading": 62
+  },
+  "bigw": {
+   "font": "/System/Library/Fonts/Supplemental/Bodoni 72.ttc",
+   "index": 2,
+   "px": 150,
+   "tracking_em": -0.012,
+   "leading": 140
+  }
+ },
+ "sfx_dir": "../../../../sound_fx",
+ "sfx_rules": {
+  "_": "peak_db = ceiling for the placed sound's sample peak (dBFS). under_db = it is also kept at least this many dB (RMS) under the source mix around the cue; the quieter of the two wins. align_ms = the moment inside the sound file that lands on t.",
+  "under_db": 12,
+  "fade_ms": 60
+ },
+ "audio_from": "../part-1-captions-music-review-v4.mp4",
+ "anchors": {
+  "under_hook": 575,
+  "above_hair_office": 450,
+  "eye": 560,
+  "big_beat": 900
+ },
+ "render_scale": 2,
+ "cues": [
+  {"id": "01", "y": 575, "lines": [[[0.0, "okay"]]]},
+  {"id": "02", "y": 575, "lines": [[[0.32, "I really want to"]]]},
+  {"id": "03", "y": 575, "lines": [[[0.86, "surprise my wife", "y"]]]},
+  {"id": "04", "y": 575, "lines": [[[1.74, "by"], [1.92, "unpacking"], [2.52, "and"], [2.64, "cleaning"]]]},
+  {"id": "05", "y": 575, "lines": [[[2.9, "the entire apartment"]]]},
+  {"id": "06", "y": 575, "end": 4.8, "lines": [[[3.8, "before"], [4.1, "she"], [4.32, "gets"], [4.5, "home"]]]},
+  {"id": "07", "y": 575, "end": 5.95, "lines": [[[4.92, "the only problem is"]]]},
+  {"id": "08", "y": 575, "end": 6.95, "lines": [[[6.06, "my apartment"]]]},
+  {"id": "09", "y": 900, "end": 8.52, "lines": [[[7.7, "is"], [7.98, "kinda…"]]], "style": "bigw"},
+  {"id": "10", "style": "red", "y": 900, "end": 10.08, "lines": [[[9.3, "Unkempt"]]]},
+  {"id": "11", "style": "red", "y": 900, "end": 11.5, "lines": [[[10.68, "Unruly"]]]},
+  {"id": "12", "y": 900, "end": 12.7, "lines": [[[11.85, "and"], [12.04, "there's"], [12.34, "just"]]], "style": "bigw"},
+  {"id": "13", "y": 900, "end": 14.2, "lines": [[[13.2, "kind"], [13.53, "of"], [13.65, "a lot", "y"]]], "style": "bigw"},
+  {"id": "14", "y": 900, "end": 16.0, "lines": [[[15.3, "to unpack"]]], "style": "bigw"},
+  {"id": "15", "y": 560, "lines": [[[16.26, "before she left"]]]},
+  {"id": "16", "y": 560, "lines": [[[17.14, "she gave me the task"]]]},
+  {"id": "17", "y": 560, "end": 19.35, "lines": [[[17.9, "of"], [18.06, "keeping"]], [[18.34, "the"], [18.54, "apartment"], [18.88, "clean"]]]},
+  {"id": "18", "y": 560, "lines": [[[19.52, "specifically"]]]},
+  {"id": "19", "y": 560, "end": 20.68, "lines": [[[20.0, "this table", "y"]]]},
+  {"id": "20", "y": 560, "lines": [[[20.76, "she asked me"]]]},
+  {"id": "21", "y": 560, "lines": [[[21.2, "to keep it clean"]]]},
+  {"id": "22", "y": 560, "lines": [[[21.94, "and"], [22.34, "not"], [22.76, "to"], [22.9, "have"]]]},
+  {"id": "23", "y": 560, "end": 24.06, "lines": [[[23.1, "a bunch of stuff on it"]]]},
+  {"id": "24", "y": 560, "lines": [[[24.14, "but"], [24.4, "I"], [24.66, "kinda"], [25.04, "just"]]]},
+  {"id": "25", "y": 560, "lines": [[[25.36, "put a bunch of stuff"]]]},
+  {"id": "26", "y": 560, "lines": [[[26.18, "on the counter", "y"]]]},
+  {"id": "27", "y": 560, "end": 27.7, "lines": [[[26.86, "instead"]]]},
+  {"id": "27b", "style": "uh", "join": "", "y": 560, "end": 29.2, "lines": [[[28.56, "uh"], [28.72, "h"], [28.88, "h"]]]},
+  {"id": "28", "y": 560, "lines": [[[29.56, "so I definitely"]]]},
+  {"id": "29", "y": 560, "end": 31.24, "lines": [[[30.22, "gotta"], [30.38, "clean"], [30.66, "this"], [30.88, "up"]]]},
+  {"id": "30", "y": 560, "lines": [[[31.32, "how did we get"]]]},
+  {"id": "31", "y": 560, "end": 32.64, "lines": [[[31.96, "to this state?"]]]},
+  {"id": "32", "y": 560, "lines": [[[32.72, "we moved in"]]]},
+  {"id": "33", "y": 560, "end": 34.28, "lines": [[[33.3, "a"], [33.42, "couple"], [33.6, "months"], [33.86, "ago"]]]},
+  {"id": "34", "y": 560, "lines": [[[34.4, "but I've been really busy"]]]},
+  {"id": "35", "y": 450, "lines": [[[35.22, "with my full-time job"]]]},
+  {"id": "36", "y": 560, "end": 37.45, "lines": [[[36.34, "and content creation"]]]},
+  {"id": "37", "y": 560, "end": 38.45, "lines": [[[37.6, "fitness coaching"]]]},
+  {"id": "38", "y": 560, "end": 39.8, "lines": [[[38.6, "taking care of the dogs"]]]},
+  {"id": "39", "y": 560, "lines": [[[39.94, "I mean"], [40.16, "Carmen's", "y"], [40.4, "been"], [40.5, "great"]]]},
+  {"id": "40", "y": 560, "lines": [[[40.76, "she's actually done"]]]},
+  {"id": "41", "y": 560, "lines": [[[41.36, "most"], [41.88, "of"], [42.06, "the"], [42.16, "unpacking"]], [[42.74, "and"], [43.08, "cleaning"]]]},
+  {"id": "42", "y": 560, "end": 44.2, "lines": [[[43.46, "while I'm at work"]]]},
+  {"id": "43", "y": 560, "lines": [[[44.26, "so I think"]]]},
+  {"id": "44", "y": 560, "lines": [[[45.08, "it would be really nice"]]]},
+  {"id": "45", "y": 560, "lines": [[[45.84, "for me to just"]]]},
+  {"id": "46", "y": 560, "end": 48.38, "lines": [[[46.58, "finish"], [46.88, "the"], [47.06, "last"], [47.3, "leg"]], [[47.62, "of"], [47.86, "the"], [48.0, "race"]]]},
+  {"id": "47", "y": 560, "lines": [[[48.46, "so"], [48.88, "is"], [49.12, "it"], [49.22, "possible"]]]},
+  {"id": "48", "y": 560, "lines": [[[49.58, "for me to unpack"]]]},
+  {"id": "49", "y": 560, "lines": [[[50.42, "and"], [50.64, "clean"]], [[50.82, "this"], [51.0, "entire"], [51.22, "apartment"]]]},
+  {"id": "50", "y": 560, "lines": [[[51.62, "in"]]]},
+  {"id": "51", "style": "accent", "y": 560, "lines": [[[52.08, "TWO DAYS", "y"]]]},
+  {"id": "52", "y": 560, "end": 53.62, "lines": [[[52.56, "before"], [52.84, "she"], [53.08, "comes"], [53.3, "home"]]]}
+ ],
+ "sfx": [
+  {"t": 9.3, "for": "Unkempt", "file": "vine-boom.mp3", "align_ms": 90, "max_ms": 1100, "peak_db": -20},
+  {"t": 10.68, "for": "Unruly", "file": "lego-breaking.mp3", "align_ms": 100, "max_ms": 900, "peak_db": -22},
+  {"t": 20.0, "for": "this table", "file": "commonly-used/comedy_pop_finger_in_mouth_001.mp3", "align_ms": 0, "max_ms": 300, "peak_db": -22},
+  {"t": 26.18, "for": "on the counter", "file": "cartoon-poke.mp3", "align_ms": 750, "max_ms": 400, "peak_db": -22},
+  {"t": 52.08, "for": "TWO DAYS", "file": "commonly-used/whoosh-wind.mp3", "align_ms": 160, "max_ms": 600, "peak_db": -22}
+ ]
+}

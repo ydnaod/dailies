@@ -1,0 +1,22 @@
+{
+  "source": "../assets/IMG_2825.MOV",
+  "comment": "v2. Phrases are source-time ranges to keep. Inside each, every detected silence (raw/sil_fine.txt) is cut down to post+pre seconds. v1's island-based list is in v1/edit.json.",
+  "phrases": [
+    [24.45, 34.80, "Should you exercise when you're sick ... probably should just rest"],
+    [65.06, 73.10, "So there was a 1998 study ... the other group did not"],
+    [102.35, 110.75, "And interestingly ... recovery time stayed the same"],
+    [110.80, 114.15, "So if you're scared you're gonna overwork your body"],
+    [116.85, 118.90, "You don't have to be as afraid about that"],
+    [126.75, 133.92, "Unfortunately I couldn't find any studies ... because your boy is sick"],
+    [135.02, 138.92, "if that wasn't immediately obvious where the inspiration of this video came from"],
+    [145.65, 150.00, "So my personal advice as a fitness coach is if you are sick above the neck"],
+    [151.50, 153.87, "you can do cardio if you feel like it"],
+    [154.10, 158.20, "If you're not feeling like it then you can also just not"],
+    [170.50, 172.10, "For me, what I'm gonna do"],
+    [173.30, 176.30, "I don't wanna go to the gym because I don't wanna get other people sick"],
+    [181.10, 185.30, "so I'm gonna get some extra steps ... dogs a lot more"],
+    [186.26, 187.68, "I'll do some calisthenics at home"]
+  ],
+  "post": 0.08, "pre": 0.05,
+  "crop": {"x": 0, "y": 330, "size": 1080}
+}

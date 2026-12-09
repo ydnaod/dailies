@@ -1,0 +1,44 @@
+{
+  "name": "Reaction · study explainer",
+  "summary": "You in a circle on a dark background; the top half explains the study with cards, charts and big type; short captions sit just above the circle.",
+  "useFor": "Talking-head explainers of a study or a claim: reaction videos, 'does X actually work', myth checks. One A-roll take, no B-roll needed.",
+  "firstUsed": "should-exercise-when-sick (Dec 2026)",
+  "format": { "width": 1080, "height": 1920, "fps": 30, "export": "4K (2160x3840) by rendering at 2x" },
+  "fonts": [
+    { "role": "Everything", "family": "Avenir Next", "weights": "600 body, 700 headlines and captions", "note": "Stand-in font — swap here when you tell me the name of the one you want." }
+  ],
+  "colors": [
+    { "name": "Background", "hex": "#161a18" },
+    { "name": "Card", "hex": "#1e2320" },
+    { "name": "Card border", "hex": "#363d38" },
+    { "name": "Text", "hex": "#ffffff" },
+    { "name": "Secondary text", "hex": "#8a918c" },
+    { "name": "Accent / highlight", "hex": "#ffe01a" },
+    { "name": "Good / same / done", "hex": "#86efa0" },
+    { "name": "Bad / avoid", "hex": "#ff7a70" }
+  ],
+  "layout": [
+    "Presenter: circle 500px wide, centred at x 540, y 1310 (square crop of the A-roll)",
+    "Graphics zone: x 80–1000, y 250–990; one scene at a time",
+    "Captions: one line centred at y ≈ 1008, 52px bold, lowercase, 2–3 words at a time",
+    "Scene label: 30px caps, wide tracking, grey, top-left of the graphics zone",
+    "Headline 104px, sub-headline 68px, card titles 42–48px, rounded cards (30px radius)"
+  ],
+  "motion": [
+    "Elements rise 26px and fade in over 0.38s, timed to the word they illustrate",
+    "Key words and badges pop (scale 0.6 → 1 with a small overshoot)",
+    "Scenes cut with a 0.12–0.15s fade; bars grow from the baseline; highlights tween colour over 0.45s"
+  ],
+  "sound": [
+    "Whoosh on scene changes, pop on highlights, tick on cards and rows, rising tone on bars",
+    "Synthesized, mixed low under the voice (voice normalised to −14 LUFS)"
+  ],
+  "editing": [
+    "Cut every flub, retake and pause; squeeze gaps to about 0.13s even if the jump is visible — it only has to sound right",
+    "On-screen hook text is a different, sharper line than the spoken opening",
+    "Skip 'here is how I looked for the data' — go straight to the study",
+    "End on the last useful line; no sign-off",
+    "Do not invent numbers: when no figures were said, show equal bars or plain words"
+  ],
+  "template": "template/ — gfx.html (scenes, timed in source seconds), build_aroll.js + edit.json (cut list), render.js (SCALE=2 for 4K), sfx.js"
+}

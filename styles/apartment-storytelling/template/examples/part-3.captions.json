@@ -1,0 +1,1643 @@
+{
+  "_how": "Native 2160x3840 source, approved v3 cue timing and positions with 2x typography, exact approved v3 AAC.",
+  "source": "../part-3-pre-captions.mp4",
+  "output": "../part-3-captions-sfx-final-4k.mp4",
+  "audio_from": "../part-3-captions-review-v3.mp4",
+  "fps": 24,
+  "size": [
+    1080,
+    1920
+  ],
+  "render_scale": 2,
+  "valign": "group_center",
+  "style": {
+    "stroke": {
+      "px": 2.5,
+      "rgb": "#1C1C1F"
+    },
+    "body": {
+      "font": "/System/Library/Fonts/HelveticaNeue.ttc",
+      "index": 1,
+      "px": 54,
+      "tracking_em": -0.04,
+      "leading": 62,
+      "pairs": {
+        "fi": {
+          "extra_px": 3
+        }
+      }
+    },
+    "accent": {
+      "font": "/System/Library/Fonts/HelveticaNeue.ttc",
+      "index": 4,
+      "px": 124,
+      "tracking_em": -0.01,
+      "leading": 112,
+      "motion_frames": 5,
+      "rise_px": 70,
+      "pairs": {
+        "fi": {
+          "extra_px": 12
+        }
+      }
+    },
+    "red": {
+      "font": "/System/Library/Fonts/Supplemental/Bodoni 72.ttc",
+      "index": 2,
+      "px": 150,
+      "tracking_em": -0.012,
+      "leading": 140,
+      "glow_rgb": [
+        255,
+        18,
+        36
+      ],
+      "tight_blur": 6,
+      "tight_gain": 2.5,
+      "mid_blur": 18,
+      "mid_gain": 1.5,
+      "spill_blur": 64,
+      "spill_gain": 1.9,
+      "spill_max": 0.62,
+      "bloom_frames": 5,
+      "pairs": {
+        "fi": {
+          "extra_px": 12
+        }
+      }
+    },
+    "white": "#FFFFFF",
+    "butter": "#FFEC80",
+    "halo": {
+      "wide_em": 0.13,
+      "core_em": 0.04,
+      "max_alpha": 0.8
+    },
+    "crf": 17,
+    "audio_bitrate": "256k",
+    "uh": {
+      "font": "/System/Library/Fonts/HelveticaNeue.ttc",
+      "index": 3,
+      "px": 58,
+      "tracking_em": -0.02,
+      "leading": 62
+    },
+    "bigw": {
+      "pairs": {
+        "fi": {
+          "ligature": false,
+          "extra_px": 12
+        }
+      },
+      "font": "/System/Library/Fonts/Supplemental/Bodoni 72.ttc",
+      "index": 2,
+      "px": 150,
+      "tracking_em": -0.012,
+      "leading": 140
+    },
+    "pause": {
+      "font": "/System/Library/Fonts/HelveticaNeue.ttc",
+      "index": 1,
+      "px": 86,
+      "tracking_em": 0,
+      "leading": 62,
+      "pairs": {
+        "fi": {
+          "extra_px": 3
+        }
+      }
+    }
+  },
+  "sfx_dir": "../../../../sound_fx",
+  "sfx_rules": {
+    "under_db": 11,
+    "fade_ms": 75
+  },
+  "anchors": {
+    "default": [
+      540,
+      960
+    ],
+    "selfie_clear": [
+      540,
+      655
+    ],
+    "closing": [
+      540,
+      920
+    ]
+  },
+  "transcript_note": "Placeholder text: the spoken lines of the original video were replaced word for word with lorem ipsum. Timing, positions and styles are the approved ones.",
+  "cues": [
+    {
+      "id": "01",
+      "y": 960,
+      "end": 0.64,
+      "lines": [
+        [
+          [
+            0.0,
+            "Lorem ipsum dolor sit"
+          ]
+        ]
+      ],
+      "x": 540
+    },
+    {
+      "id": "02",
+      "y": 960,
+      "end": 1.26,
+      "lines": [
+        [
+          [
+            0.64,
+            "AMET CONSECTETUR",
+            "y"
+          ]
+        ]
+      ],
+      "style": "accent",
+      "x": 540
+    },
+    {
+      "id": "03",
+      "y": 960,
+      "end": 2.18,
+      "lines": [
+        [
+          [
+            1.26,
+            "adipiscing"
+          ],
+          [
+            1.64,
+            "elit"
+          ],
+          [
+            1.82,
+            "sed"
+          ]
+        ]
+      ],
+      "x": 540
+    },
+    {
+      "id": "04",
+      "y": 960,
+      "end": 2.84,
+      "lines": [
+        [
+          [
+            2.18,
+            "do eiusmod"
+          ]
+        ]
+      ],
+      "x": 540
+    },
+    {
+      "id": "05",
+      "y": 960,
+      "end": 3.72,
+      "lines": [
+        [
+          [
+            2.84,
+            "tempor incididunt ut labore."
+          ]
+        ]
+      ],
+      "x": 540
+    },
+    {
+      "id": "06",
+      "y": 960,
+      "end": 5.09,
+      "lines": [
+        [
+          [
+            3.82,
+            "Et, Dolore"
+          ],
+          [
+            4.46,
+            "magna aliqua",
+            "y"
+          ]
+        ]
+      ],
+      "x": 540
+    },
+    {
+      "id": "07",
+      "y": 960,
+      "end": 5.78,
+      "lines": [
+        [
+          [
+            5.12,
+            "enim ad minim"
+          ]
+        ]
+      ],
+      "x": 540
+    },
+    {
+      "id": "08",
+      "y": 960,
+      "end": 6.26,
+      "lines": [
+        [
+          [
+            5.78,
+            "veniam quis nostrud"
+          ]
+        ]
+      ],
+      "x": 540
+    },
+    {
+      "id": "09",
+      "y": 960,
+      "end": 7.28,
+      "lines": [
+        [
+          [
+            6.26,
+            "lorem ipsum"
+          ],
+          [
+            6.84,
+            "dolor"
+          ]
+        ]
+      ],
+      "x": 540
+    },
+    {
+      "id": "10",
+      "y": 960,
+      "end": 8.46,
+      "lines": [
+        [
+          [
+            7.28,
+            "sit amet consectetur"
+          ],
+          [
+            7.84,
+            "adipiscing elit."
+          ]
+        ]
+      ],
+      "x": 540
+    },
+    {
+      "id": "11",
+      "y": 1010,
+      "end": 9.32,
+      "lines": [
+        [
+          [
+            8.72,
+            "Sed"
+          ],
+          [
+            8.72,
+            "do"
+          ]
+        ],
+        [
+          [
+            8.72,
+            "eiusmod"
+          ],
+          [
+            8.72,
+            "tempor"
+          ],
+          [
+            8.72,
+            "incididunt"
+          ]
+        ]
+      ],
+      "x": 350
+    },
+    {
+      "id": "12",
+      "y": 1010,
+      "end": 10.34,
+      "lines": [
+        [
+          [
+            9.44,
+            "Ut"
+          ],
+          [
+            9.44,
+            "labore"
+          ],
+          [
+            9.44,
+            "et"
+          ]
+        ],
+        [
+          [
+            9.44,
+            "dolore?"
+          ]
+        ]
+      ],
+      "x": 350
+    },
+    {
+      "id": "13",
+      "y": 1025,
+      "end": 11.78,
+      "lines": [
+        [
+          [
+            10.94,
+            "Magna aliqua."
+          ]
+        ]
+      ],
+      "x": 705
+    },
+    {
+      "id": "14",
+      "y": 1025,
+      "end": 13.1,
+      "lines": [
+        [
+          [
+            11.78,
+            "enim% ad.",
+            "y"
+          ]
+        ]
+      ],
+      "x": 705
+    },
+    {
+      "id": "15",
+      "y": 1035,
+      "end": 13.8,
+      "lines": [
+        [
+          [
+            13.16,
+            "Minim?"
+          ]
+        ]
+      ],
+      "x": 350
+    },
+    {
+      "id": "16",
+      "y": 1240,
+      "end": 15.64,
+      "lines": [
+        [
+          [
+            14.8,
+            "Veniam!"
+          ]
+        ]
+      ],
+      "x": 745
+    },
+    {
+      "id": "17",
+      "y": 1240,
+      "end": 17.85,
+      "lines": [
+        [
+          [
+            16.36,
+            "Quis nostrud!"
+          ]
+        ]
+      ],
+      "x": 745
+    },
+    {
+      "id": "18",
+      "y": 1240,
+      "end": 19.26,
+      "lines": [
+        [
+          [
+            18.39,
+            "Lorem!"
+          ]
+        ]
+      ],
+      "x": 745
+    },
+    {
+      "end": 22.92,
+      "style": "body",
+      "x": 570,
+      "y": 1115,
+      "lines": [
+        [
+          [
+            21.42,
+            "Ipsum dolor sit amet consectetur"
+          ]
+        ],
+        [
+          [
+            21.92,
+            "(adipiscing elit) sed?"
+          ]
+        ]
+      ],
+      "id": "19"
+    },
+    {
+      "id": "20",
+      "y": 1035,
+      "end": 25.34,
+      "lines": [
+        [
+          [
+            24.7,
+            "Do, eiusmod!"
+          ]
+        ]
+      ],
+      "x": 715
+    },
+    {
+      "id": "21",
+      "y": 1005,
+      "end": 27.53,
+      "lines": [
+        [
+          [
+            26.08,
+            "Tempor"
+          ],
+          [
+            26.08,
+            "incididunt"
+          ],
+          [
+            26.08,
+            "ut"
+          ]
+        ],
+        [
+          [
+            26.9,
+            "labore"
+          ],
+          [
+            26.9,
+            "et"
+          ]
+        ]
+      ],
+      "x": 470
+    },
+    {
+      "id": "22",
+      "y": 1005,
+      "end": 28.6,
+      "lines": [
+        [
+          [
+            27.62,
+            "dolore"
+          ],
+          [
+            27.62,
+            "magna"
+          ]
+        ],
+        [
+          [
+            27.62,
+            "aliqua?"
+          ]
+        ]
+      ],
+      "x": 470
+    },
+    {
+      "end": 31.98,
+      "style": "uh",
+      "x": 765,
+      "y": 1120,
+      "lines": [
+        [
+          [
+            31.09,
+            "Uhhh…"
+          ]
+        ]
+      ],
+      "id": "23"
+    },
+    {
+      "end": 33.62,
+      "style": "uh",
+      "x": 445,
+      "y": 1040,
+      "lines": [
+        [
+          [
+            32.61,
+            "Uhhhh…"
+          ]
+        ]
+      ],
+      "id": "24"
+    },
+    {
+      "id": "25",
+      "y": 940,
+      "end": 35.84,
+      "lines": [
+        [
+          [
+            34.59,
+            "Enim, ad"
+          ]
+        ]
+      ],
+      "x": 440
+    },
+    {
+      "id": "26",
+      "y": 940,
+      "end": 37.83,
+      "lines": [
+        [
+          [
+            35.88,
+            "minim veniam,",
+            "y"
+          ],
+          [
+            37.0,
+            "quis?"
+          ]
+        ]
+      ],
+      "x": 440
+    },
+    {
+      "id": "27",
+      "y": 1015,
+      "end": 40.86,
+      "lines": [
+        [
+          [
+            39.63,
+            "Nostrud lorem ipsum!"
+          ]
+        ]
+      ],
+      "x": 650
+    },
+    {
+      "id": "28",
+      "y": 808,
+      "end": 43.03,
+      "lines": [
+        [
+          [
+            41.32,
+            "Dolor"
+          ],
+          [
+            41.32,
+            "sit"
+          ],
+          [
+            41.32,
+            "amet"
+          ]
+        ],
+        [
+          [
+            42.12,
+            "consectetur"
+          ],
+          [
+            42.12,
+            "adipiscing"
+          ],
+          [
+            42.12,
+            "elit."
+          ]
+        ]
+      ],
+      "x": 650
+    },
+    {
+      "id": "29",
+      "y": 955,
+      "end": 44.3,
+      "lines": [
+        [
+          [
+            43.48,
+            "Sed do?"
+          ]
+        ]
+      ],
+      "x": 330
+    },
+    {
+      "end": 47.96,
+      "style": "uh",
+      "x": 737,
+      "y": 1060,
+      "lines": [
+        [
+          [
+            45.75,
+            "Uhhhhh…"
+          ]
+        ]
+      ],
+      "id": "30"
+    },
+    {
+      "id": "31",
+      "y": 1075,
+      "end": 51.03,
+      "lines": [
+        [
+          [
+            48.45,
+            "Eiusmod"
+          ],
+          [
+            48.45,
+            "tempor"
+          ],
+          [
+            49.28,
+            "incididunt"
+          ]
+        ],
+        [
+          [
+            49.28,
+            "ut"
+          ],
+          [
+            49.28,
+            "labore"
+          ],
+          [
+            50.78,
+            "et!"
+          ]
+        ]
+      ],
+      "x": 580
+    },
+    {
+      "id": "32",
+      "y": 1100,
+      "end": 52.02,
+      "lines": [
+        [
+          [
+            51.32,
+            "Dolore magna aliqua,"
+          ]
+        ]
+      ],
+      "x": 742
+    },
+    {
+      "id": "33",
+      "y": 1100,
+      "end": 53.49,
+      "lines": [
+        [
+          [
+            52.02,
+            "enim"
+          ],
+          [
+            52.02,
+            "ad"
+          ],
+          [
+            52.34,
+            "minim",
+            "y"
+          ]
+        ],
+        [
+          [
+            52.76,
+            "veniam"
+          ],
+          [
+            52.76,
+            "Quis"
+          ],
+          [
+            52.76,
+            "nostrud!"
+          ]
+        ]
+      ],
+      "x": 742
+    },
+    {
+      "id": "34",
+      "y": 950,
+      "end": 54.46,
+      "lines": [
+        [
+          [
+            53.54,
+            "Lorem ipsum"
+          ]
+        ]
+      ],
+      "x": 390
+    },
+    {
+      "id": "35",
+      "y": 950,
+      "end": 55.18,
+      "lines": [
+        [
+          [
+            54.46,
+            "dolor sit amet."
+          ]
+        ]
+      ],
+      "x": 390
+    },
+    {
+      "id": "36",
+      "y": 950,
+      "end": 58.34,
+      "lines": [
+        [
+          [
+            56.98,
+            "Consectetur"
+          ],
+          [
+            56.98,
+            "adipiscing"
+          ],
+          [
+            56.98,
+            "elit"
+          ]
+        ],
+        [
+          [
+            56.98,
+            "sed"
+          ],
+          [
+            56.98,
+            "do."
+          ]
+        ]
+      ],
+      "x": 390
+    },
+    {
+      "id": "37",
+      "y": 930,
+      "end": 61.08,
+      "lines": [
+        [
+          [
+            59.78,
+            "Eiusmod,"
+          ],
+          [
+            59.78,
+            "tempor"
+          ]
+        ],
+        [
+          [
+            59.78,
+            "incididunt"
+          ],
+          [
+            59.78,
+            "ut"
+          ]
+        ]
+      ],
+      "x": 325
+    },
+    {
+      "id": "38",
+      "y": 1110,
+      "end": 62.39,
+      "lines": [
+        [
+          [
+            61.1,
+            "labore"
+          ],
+          [
+            61.1,
+            "et"
+          ]
+        ],
+        [
+          [
+            61.78,
+            "dolore.",
+            "y"
+          ]
+        ]
+      ],
+      "x": 375
+    },
+    {
+      "id": "39",
+      "y": 965,
+      "end": 64.36,
+      "lines": [
+        [
+          [
+            62.82,
+            "Magna, Aliqua"
+          ],
+          [
+            63.74,
+            "enim ad"
+          ]
+        ]
+      ],
+      "x": 710
+    },
+    {
+      "id": "40",
+      "y": 965,
+      "end": 65.59,
+      "lines": [
+        [
+          [
+            64.4,
+            "minim"
+          ],
+          [
+            64.4,
+            "veniam"
+          ]
+        ],
+        [
+          [
+            64.4,
+            "quis"
+          ],
+          [
+            64.4,
+            "nostrud."
+          ]
+        ]
+      ],
+      "x": 710
+    },
+    {
+      "id": "41",
+      "y": 965,
+      "end": 67.18,
+      "lines": [
+        [
+          [
+            66.12,
+            "Lorem ipsum dolor?"
+          ]
+        ]
+      ],
+      "x": 710
+    },
+    {
+      "end": 68.72,
+      "style": "pause",
+      "x": 610,
+      "y": 940,
+      "lines": [
+        [
+          [
+            67.62,
+            "…"
+          ]
+        ]
+      ],
+      "id": "42"
+    },
+    {
+      "id": "43",
+      "y": 990,
+      "end": 69.32,
+      "lines": [
+        [
+          [
+            68.72,
+            "Sit."
+          ]
+        ]
+      ],
+      "x": 390
+    },
+    {
+      "id": "44",
+      "y": 480,
+      "end": 70.5,
+      "lines": [
+        [
+          [
+            69.68,
+            "Amet consectetur adipiscing"
+          ]
+        ]
+      ],
+      "x": 675
+    },
+    {
+      "id": "45",
+      "y": 480,
+      "end": 71.83,
+      "lines": [
+        [
+          [
+            70.5,
+            "elit"
+          ],
+          [
+            70.5,
+            "sed"
+          ]
+        ],
+        [
+          [
+            70.9,
+            "do,",
+            "y"
+          ],
+          [
+            70.9,
+            "eiusmod.",
+            "y"
+          ]
+        ]
+      ],
+      "x": 675
+    },
+    {
+      "id": "46",
+      "y": 670,
+      "end": 74.45,
+      "lines": [
+        [
+          [
+            73.4,
+            "Tempor INCIDIDUNT!",
+            "y"
+          ]
+        ]
+      ],
+      "style": "accent",
+      "x": 330
+    },
+    {
+      "id": "47",
+      "y": 690,
+      "end": 75.27,
+      "lines": [
+        [
+          [
+            74.8,
+            "Ut labore!"
+          ]
+        ]
+      ],
+      "x": 360
+    },
+    {
+      "id": "48",
+      "y": 690,
+      "end": 76.7,
+      "lines": [
+        [
+          [
+            75.3,
+            "Et"
+          ],
+          [
+            75.3,
+            "dolore,"
+          ],
+          [
+            75.3,
+            "magna"
+          ]
+        ],
+        [
+          [
+            75.3,
+            "aliqua"
+          ],
+          [
+            76.12,
+            "enim",
+            "y"
+          ],
+          [
+            76.12,
+            "ad",
+            "y"
+          ]
+        ]
+      ],
+      "x": 360
+    },
+    {
+      "id": "49",
+      "y": 690,
+      "end": 77.78,
+      "lines": [
+        [
+          [
+            76.76,
+            "minim veniam quis"
+          ]
+        ]
+      ],
+      "x": 360
+    },
+    {
+      "id": "50",
+      "y": 690,
+      "end": 79.07,
+      "lines": [
+        [
+          [
+            77.78,
+            "Nostrud"
+          ],
+          [
+            77.78,
+            "lorem"
+          ],
+          [
+            77.78,
+            "ipsum"
+          ],
+          [
+            77.78,
+            "dolor,"
+          ]
+        ],
+        [
+          [
+            78.78,
+            "sit"
+          ],
+          [
+            78.78,
+            "amet?"
+          ]
+        ]
+      ],
+      "x": 360
+    },
+    {
+      "id": "51",
+      "y": 965,
+      "end": 80.37,
+      "lines": [
+        [
+          [
+            79.3,
+            "Consectetur adipiscing elit sed."
+          ]
+        ]
+      ],
+      "x": 330
+    },
+    {
+      "id": "52",
+      "y": 965,
+      "end": 81.75,
+      "lines": [
+        [
+          [
+            80.38,
+            "Do"
+          ],
+          [
+            80.38,
+            "eiusmod"
+          ]
+        ],
+        [
+          [
+            80.38,
+            "tempor"
+          ],
+          [
+            81.06,
+            "incididunt",
+            "y"
+          ],
+          [
+            81.06,
+            "ut.",
+            "y"
+          ]
+        ]
+      ],
+      "x": 330
+    },
+    {
+      "id": "53",
+      "y": 965,
+      "end": 84.15,
+      "lines": [
+        [
+          [
+            82.26,
+            "Labore,"
+          ],
+          [
+            82.82,
+            "et,"
+          ],
+          [
+            83.14,
+            "dolore,"
+          ],
+          [
+            83.46,
+            "magna aliqua.",
+            "y"
+          ]
+        ]
+      ],
+      "x": 445
+    },
+    {
+      "id": "54",
+      "y": 785,
+      "end": 87.02,
+      "lines": [
+        [
+          [
+            85.6,
+            "Enim ad minim"
+          ]
+        ]
+      ],
+      "x": 790
+    },
+    {
+      "id": "55",
+      "y": 785,
+      "end": 88.5,
+      "lines": [
+        [
+          [
+            87.02,
+            "Veniam quis nostrud"
+          ],
+          [
+            87.8,
+            "lorem ipsum,"
+          ]
+        ]
+      ],
+      "x": 772
+    },
+    {
+      "id": "56",
+      "y": 785,
+      "end": 90.35,
+      "lines": [
+        [
+          [
+            88.52,
+            "dolor"
+          ],
+          [
+            88.52,
+            "Sit"
+          ],
+          [
+            88.52,
+            "amet"
+          ]
+        ],
+        [
+          [
+            88.52,
+            "consectetur"
+          ],
+          [
+            89.46,
+            "adipiscing"
+          ],
+          [
+            89.46,
+            "elit,"
+          ]
+        ]
+      ],
+      "x": 790
+    },
+    {
+      "id": "57",
+      "y": 785,
+      "end": 92.76,
+      "lines": [
+        [
+          [
+            90.4,
+            "sed Do eiusmod tempor."
+          ]
+        ]
+      ],
+      "x": 790
+    },
+    {
+      "id": "58",
+      "y": 465,
+      "end": 93.56,
+      "lines": [
+        [
+          [
+            92.82,
+            "Incididunt ut."
+          ]
+        ]
+      ],
+      "x": 535
+    },
+    {
+      "id": "59",
+      "y": 465,
+      "end": 94.53,
+      "lines": [
+        [
+          [
+            93.64,
+            "Labore et dolore magna,"
+          ]
+        ]
+      ],
+      "x": 535
+    },
+    {
+      "id": "60",
+      "y": 465,
+      "end": 95.91,
+      "lines": [
+        [
+          [
+            94.54,
+            "aliqua"
+          ],
+          [
+            94.54,
+            "enim"
+          ],
+          [
+            94.54,
+            "ad"
+          ]
+        ],
+        [
+          [
+            94.54,
+            "minim"
+          ],
+          [
+            94.54,
+            "veniam"
+          ],
+          [
+            94.54,
+            "quis."
+          ]
+        ]
+      ],
+      "x": 535
+    },
+    {
+      "id": "61",
+      "y": 465,
+      "end": 96.86,
+      "lines": [
+        [
+          [
+            96.08,
+            "Nostrud"
+          ],
+          [
+            96.08,
+            "lorem"
+          ]
+        ],
+        [
+          [
+            96.08,
+            "ipsum"
+          ],
+          [
+            96.08,
+            "dolor."
+          ]
+        ]
+      ],
+      "x": 535
+    },
+    {
+      "id": "62",
+      "y": 740,
+      "end": 97.64,
+      "lines": [
+        [
+          [
+            96.86,
+            "Sit, amet, consectetur,"
+          ]
+        ]
+      ],
+      "x": 765
+    },
+    {
+      "id": "63",
+      "y": 740,
+      "end": 98.29,
+      "lines": [
+        [
+          [
+            97.68,
+            "adipiscing"
+          ],
+          [
+            97.68,
+            "elit"
+          ]
+        ],
+        [
+          [
+            97.68,
+            "sed"
+          ],
+          [
+            97.68,
+            "do."
+          ]
+        ]
+      ],
+      "x": 765
+    },
+    {
+      "id": "64",
+      "y": 740,
+      "end": 99.42,
+      "lines": [
+        [
+          [
+            98.32,
+            "Eiusmod tempor incididunt, ut,"
+          ]
+        ]
+      ],
+      "x": 765
+    },
+    {
+      "id": "65",
+      "y": 740,
+      "end": 100.58,
+      "lines": [
+        [
+          [
+            99.44,
+            "labore et dolore"
+          ]
+        ]
+      ],
+      "x": 765
+    },
+    {
+      "id": "66",
+      "y": 750,
+      "end": 102.3,
+      "lines": [
+        [
+          [
+            100.58,
+            "magna"
+          ],
+          [
+            100.58,
+            "aliqua"
+          ]
+        ],
+        [
+          [
+            100.58,
+            "enim."
+          ]
+        ]
+      ],
+      "x": 755
+    },
+    {
+      "id": "67",
+      "y": 975,
+      "end": 104.0,
+      "lines": [
+        [
+          [
+            102.68,
+            "Ad, minim,"
+          ]
+        ]
+      ],
+      "x": 695
+    },
+    {
+      "id": "68",
+      "y": 975,
+      "end": 105.74,
+      "lines": [
+        [
+          [
+            104.08,
+            "Veniam"
+          ],
+          [
+            104.08,
+            "quis"
+          ],
+          [
+            104.08,
+            "nostrud"
+          ],
+          [
+            104.08,
+            "lorem"
+          ]
+        ],
+        [
+          [
+            105.02,
+            "ipsum"
+          ],
+          [
+            105.02,
+            "dolor"
+          ],
+          [
+            105.02,
+            "sit"
+          ],
+          [
+            105.02,
+            "amet."
+          ]
+        ]
+      ],
+      "x": 695
+    },
+    {
+      "id": "69",
+      "y": 425,
+      "end": 109.39,
+      "lines": [
+        [
+          [
+            108.13,
+            "Consectetur adipiscing elit sed do."
+          ]
+        ]
+      ],
+      "x": 555
+    },
+    {
+      "id": "70",
+      "y": 945,
+      "end": 110.85,
+      "lines": [
+        [
+          [
+            110.03,
+            "Eiusmod,"
+          ]
+        ]
+      ],
+      "x": 665
+    },
+    {
+      "id": "71",
+      "y": 945,
+      "end": 112.51,
+      "lines": [
+        [
+          [
+            110.93,
+            "tempor"
+          ],
+          [
+            110.93,
+            "incididunt"
+          ],
+          [
+            110.93,
+            "ut"
+          ]
+        ],
+        [
+          [
+            110.93,
+            "labore"
+          ],
+          [
+            111.57,
+            "et",
+            "y"
+          ],
+          [
+            111.57,
+            "dolore!",
+            "y"
+          ]
+        ]
+      ],
+      "x": 665
+    },
+    {
+      "id": "72",
+      "y": 1000,
+      "end": 113.8,
+      "lines": [
+        [
+          [
+            112.67,
+            "Magna aliqua enim!"
+          ]
+        ]
+      ],
+      "x": 650
+    },
+    {
+      "id": "73",
+      "y": 990,
+      "end": 116.71,
+      "lines": [
+        [
+          [
+            115.1,
+            "Ad"
+          ],
+          [
+            115.7,
+            "minim veniam!",
+            "y"
+          ]
+        ]
+      ],
+      "x": 690
+    }
+  ],
+  "sfx": [
+    {
+      "for": "Thinking under the first reaction",
+      "file": "math-meme.mp3",
+      "t": 31.43,
+      "align_ms": 178,
+      "max_ms": 865,
+      "peak_db": -24
+    },
+    {
+      "for": "Confused beat after the long hesitation",
+      "file": "cartoon-poke.mp3",
+      "t": 47.62,
+      "align_ms": 753,
+      "max_ms": 430,
+      "peak_db": -24
+    }
+  ]
+}

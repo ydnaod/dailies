@@ -1,0 +1,146 @@
+{
+ "_how": "Cleaning Part 2 FINAL 4K = the approved v4-stroke-kerning review, unchanged, rasterised natively at 2160x3840 from the original source. All numbers stay in the 1080x1920 design space; 'render_scale': 2 draws the captions at 2x (fonts, tracking, f/i spacing, glows, and the 2.5 px outline = 5 px at 4K) straight onto the native source frames: no scaling of the picture, no upscaling of a preview. Every cue centred on x 540 / y 960 (= 1080 / 1920 at 4K). Audio = the exact v4 AAC stream (source mix + the 4 SFX below), stream-copied from 'audio_from'. Run: python render_final_4k.py  |  stills: python render_final_4k.py --stills OUT.jpg 0.5 9.8 ...  |  positions: python render_final_4k.py --positions  |  f/i gap: python render_final_4k.py --gap",
+ "source": "../part-two-pre-captions.mp4",
+ "output": "../part-2-captions-sfx-final-4k.mp4",
+ "audio_from": "../part-2-captions-sfx-review-v4-stroke-kerning.mp4",
+ "fps": 24,
+ "size": [
+  1080,
+  1920
+ ],
+ "render_scale": 2,
+ "valign": "group_center",
+ "style": {
+  "stroke": {
+   "px": 2.5,
+   "rgb": "#1C1C1F"
+  },
+  "body": {
+   "font": "/System/Library/Fonts/HelveticaNeue.ttc",
+   "index": 1,
+   "px": 54,
+   "tracking_em": -0.04,
+   "leading": 62
+  },
+  "accent": {
+   "font": "/System/Library/Fonts/HelveticaNeue.ttc",
+   "index": 4,
+   "px": 124,
+   "tracking_em": -0.01,
+   "leading": 112,
+   "motion_frames": 5,
+   "rise_px": 70
+  },
+  "red": {
+   "font": "/System/Library/Fonts/Supplemental/Bodoni 72.ttc",
+   "index": 2,
+   "px": 150,
+   "tracking_em": -0.012,
+   "leading": 140,
+   "glow_rgb": [
+    255,
+    18,
+    36
+   ],
+   "tight_blur": 6,
+   "tight_gain": 2.5,
+   "mid_blur": 18,
+   "mid_gain": 1.5,
+   "spill_blur": 64,
+   "spill_gain": 1.9,
+   "spill_max": 0.62,
+   "bloom_frames": 5
+  },
+  "white": "#FFFFFF",
+  "butter": "#FFEC80",
+  "halo": {
+   "wide_em": 0.13,
+   "core_em": 0.04,
+   "max_alpha": 0.8
+  },
+  "crf": 17,
+  "audio_bitrate": "256k",
+  "uh": {
+   "font": "/System/Library/Fonts/HelveticaNeue.ttc",
+   "index": 3,
+   "px": 58,
+   "tracking_em": -0.02,
+   "leading": 62
+  },
+  "bigw": {
+   "pairs": {
+    "fi": {
+     "ligature": false,
+     "extra_px": 12
+    }
+   },
+   "font": "/System/Library/Fonts/Supplemental/Bodoni 72.ttc",
+   "index": 2,
+   "px": 150,
+   "tracking_em": -0.012,
+   "leading": 140
+  }
+ },
+ "sfx_dir": "../../../../sound_fx",
+ "sfx_rules": {
+  "_": "peak_db = ceiling for the placed sound's sample peak (dBFS). under_db = it is also kept at least this many dB (RMS) under the source mix around the cue; the quieter of the two wins. align_ms = the moment inside the sound file that lands on t.",
+  "under_db": 12,
+  "fade_ms": 60
+ },
+ "anchors": {
+  "_": "one fixed position for every cue",
+  "center": [
+   540,
+   960
+  ]
+ },
+ "transcript_note": "Whisper heard 'After watching the duvet' (p 0.54); written as 'after washing' from context. Check by ear.",
+ "cues": [
+  {"id": "01", "y": 960, "lines": [[[0.0, "I have"]]]},
+  {"id": "02", "y": 960, "style": "accent", "lines": [[[0.34, "ONE DAY", "y"]]]},
+  {"id": "03", "y": 960, "lines": [[[0.82, "to"], [0.98, "unpack"], [1.36, "and"], [1.58, "organize"]]]},
+  {"id": "04", "y": 960, "lines": [[[1.96, "our entire apartment"]]]},
+  {"id": "05", "y": 960, "lines": [[[3.0, "as a"], [3.36, "welcome back present", "y"]]]},
+  {"id": "06", "y": 960, "end": 4.95, "lines": [[[4.2, "for my wife"]]]},
+  {"id": "07", "y": 960, "end": 5.85, "lines": [[[5.06, "I have to admit"]]]},
+  {"id": "08", "y": 960, "lines": [[[5.9, "it is"], [6.1, "a bit"], [6.38, "embarrassing", "y"]]]},
+  {"id": "09", "y": 960, "lines": [[[6.8, "to have gotten"]]]},
+  {"id": "10", "y": 960, "end": 8.0, "lines": [[[7.42, "to this point"]]]},
+  {"id": "11", "y": 960, "lines": [[[8.02, "but I have a"]]]},
+  {"id": "12", "y": 960, "lines": [[[8.52, "pretty"], [8.74, "high"], [8.92, "tolerance"]]]},
+  {"id": "13", "y": 960, "lines": [[[9.36, "for"]]]},
+  {"id": "14", "y": 960, "style": "red", "end": 10.17, "lines": [[[9.58, "Messiness"]]]},
+  {"id": "15", "y": 960, "lines": [[[10.22, "so it never"]]]},
+  {"id": "16", "y": 960, "end": 11.5, "lines": [[[10.62, "really"], [10.86, "bothered"], [11.2, "me"]]]},
+  {"id": "17", "y": 960, "lines": [[[11.56, "but I know"]]]},
+  {"id": "18", "y": 960, "lines": [[[12.0, "me and my wife"]]]},
+  {"id": "19", "y": 960, "lines": [[[12.66, "both"], [12.92, "actually"], [13.36, "prefer"]]]},
+  {"id": "20", "y": 960, "end": 15.02, "lines": [[[13.68, "a more"], [14.18, "organized space", "y"]]]},
+  {"id": "21", "y": 960, "lines": [[[15.06, "so I thought I would"]]]},
+  {"id": "22", "y": 960, "end": 17.16, "lines": [[[15.86, "try to get this done"], [16.64, "for us"]]]},
+  {"id": "23", "y": 960, "lines": [[[17.26, "and even though"]]]},
+  {"id": "24", "y": 960, "lines": [[[17.8, "I didn't get done"]]]},
+  {"id": "25", "y": 960, "lines": [[[18.54, "everything I wanted"]]]},
+  {"id": "26", "y": 960, "end": 20.45, "lines": [[[19.38, "to get done in time"]]]},
+  {"id": "27", "y": 960, "lines": [[[20.58, "I was"], [20.82, "pretty proud", "y"]]]},
+  {"id": "28", "y": 960, "end": 22.38, "lines": [[[21.34, "of the progress I made"]]]},
+  {"id": "29", "y": 960, "lines": [[[22.46, "and I'm actually"]]]},
+  {"id": "30", "y": 960, "lines": [[[23.06, "super"], [23.54, "nervous"]], [[23.92, "and"], [24.34, "excited", "y"]]]},
+  {"id": "31", "y": 960, "end": 26.0, "lines": [[[24.9, "to see"], [25.4, "her reaction", "y"]]]},
+  {"id": "32", "y": 960, "lines": [[[26.04, "after washing"]]]},
+  {"id": "33", "y": 960, "end": 27.82, "lines": [[[26.76, "the duvet and bedsheets"]]]},
+  {"id": "34", "y": 960, "lines": [[[27.9, "all that's left to do"]]]},
+  {"id": "35", "y": 960, "end": 29.0, "lines": [[[28.64, "is"], [28.86, "clean"]]]},
+  {"id": "36", "y": 960, "end": 30.2, "lines": [[[29.14, "myself"], [29.56, "up"], [29.8, "too"]]]},
+  {"id": "37", "y": 960, "end": 30.58, "lines": [[[30.28, "before"]]]},
+  {"id": "38", "y": 960, "lines": [[[30.6, "picking her up"]]]},
+  {"id": "39", "y": 960, "end": 31.79, "lines": [[[31.3, "tomorrow for the"]]]},
+  {"id": "40", "y": 960, "style": "bigw", "end": 33.875, "lines": [[[31.92, "final"]], [[32.2, "presentation", "y"]]]}
+ ],
+ "sfx": [
+  {"t": 0.34, "for": "ONE DAY", "file": "commonly-used/whoosh-wind.mp3", "align_ms": 160, "max_ms": 600, "peak_db": -22},
+  {"t": 9.58, "for": "Messiness", "file": "vine-boom.mp3", "align_ms": 90, "max_ms": 1100, "peak_db": -20},
+  {"t": 29.0, "for": "cut to the nose trimmer", "file": "commonly-used/comedy_pop_finger_in_mouth_001.mp3", "align_ms": 0, "max_ms": 300, "peak_db": -22},
+  {"t": 31.79, "for": "cut to her reaction / final presentation", "file": "commonly-used/success-chime.mp3", "align_ms": 30, "max_ms": 1000, "peak_db": -22}
+ ]
+}

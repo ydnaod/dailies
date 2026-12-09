@@ -1,0 +1,209 @@
+<!doctype html>
+<!-- Top-half motion graphics + captions for the cut. Deterministic: window.renderAt(seconds) draws any frame.
+     All data-in / data-out / data-p times are seconds in the SOURCE clip (IMG_2825.MOV); they are mapped through out/segments.json at render time, so recutting the A-roll keeps graphics on their words. Open with ?t=12.8 to preview a moment. -->
+<html><head><meta charset="utf-8">
+<style>
+  :root { --bg:#161a18; --card:#1e2320; --line:#363d38; --dim:#8a918c; --faint:#565d58; --y:#ffe01a; --g:#86efa0; --r:#ff7a70; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1080px; height: 1920px; background: var(--bg); overflow: hidden; }
+  body { font-family: "Avenir Next", "Avenir", system-ui, sans-serif; color: #fff; font-weight: 600; -webkit-font-smoothing: antialiased; }
+  .scene { position: absolute; left: 80px; width: 920px; top: 250px; height: 740px; opacity: 0; }
+  [data-in] { opacity: 0; will-change: opacity, transform; }
+  .label { font-size: 30px; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); font-weight: 700; }
+  .y { color: var(--y); } .g { color: var(--g); } .dim { color: var(--dim); }
+  .center { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; height: 100%; }
+  .big { font-size: 104px; line-height: 1.08; font-weight: 700; letter-spacing: -.02em; }
+  .mid { font-size: 68px; line-height: 1.12; font-weight: 700; letter-spacing: -.015em; }
+  .sub { font-size: 40px; color: var(--dim); font-weight: 600; }
+  .w { display: inline-block; }
+  /* cards */
+  .cards { display: flex; gap: 26px; margin-top: 44px; }
+  .card { flex: 1; height: 430px; border-radius: 30px; background: var(--card); border: 2.5px solid var(--line); display: flex; flex-direction: column; align-items: center; padding: 44px 16px 0; text-align: center;
+          --p: 0; --d: 0; }
+  .card svg { width: 130px; height: 130px; fill: none; stroke: #fff; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+  .card h4 { font-size: 42px; font-weight: 700; margin-top: 34px; line-height: 1.1; }
+  .card .tag { margin-top: 22px; font-size: 30px; font-weight: 700; padding: 8px 18px; border-radius: 99px; }
+  .card.hl { border-color: color-mix(in srgb, var(--y) calc(var(--p) * 100%), var(--line)); }
+  .card.hl svg { stroke: color-mix(in srgb, var(--y) calc(var(--p) * 100%), #fff); }
+  .card.fade > * { filter: opacity(calc(1 - var(--d) * .62)); }
+  .tag.ytag { background: var(--y); color: #161a18; } .tag.qtag { background: #2b312d; color: var(--dim); }
+  /* scope figure */
+  .scope { display: flex; align-items: center; gap: 50px; margin-top: 30px; height: 600px; }
+  .scope svg { width: 340px; height: 600px; flex: none; }
+  .scope .rows { display: flex; flex-direction: column; gap: 150px; flex: 1; }
+  .scope h3 { font-size: 72px; font-weight: 700; letter-spacing: -.01em; line-height: 1; }
+  .scope p { font-size: 40px; color: var(--dim); margin-top: 14px; }
+  /* study */
+  .group { border-radius: 30px; background: var(--card); border: 2.5px solid var(--line); padding: 30px 38px; margin-top: 30px; display: flex; align-items: center; gap: 34px; height: 250px; }
+  .group .who { font-size: 30px; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); font-weight: 700; }
+  .group .num { font-size: 92px; font-weight: 700; line-height: 1; letter-spacing: -.02em; white-space: nowrap; }
+  .group .what { font-size: 36px; color: #fff; margin-top: 6px; }
+  .week { display: flex; gap: 9px; margin-top: 4px; }
+  .week i { width: 44px; height: 44px; border-radius: 10px; background: #343a36; --p: 0; }
+  .week i.on { background: color-mix(in srgb, var(--y) calc(var(--p) * 100%), #343a36); }
+  .group .right { margin-left: auto; text-align: center; }
+  .group .right small { display: block; font-size: 28px; color: var(--dim); margin-top: 12px; font-weight: 600; }
+  /* results */
+  .charts { display: flex; gap: 30px; margin-top: 40px; }
+  .chart { flex: 1; border-radius: 30px; background: var(--card); border: 2.5px solid var(--line); padding: 30px 30px 26px; height: 440px; display: flex; flex-direction: column; }
+  .chart h4 { font-size: 38px; font-weight: 700; }
+  .bars { flex: 1; display: flex; align-items: flex-end; justify-content: center; gap: 34px; border-bottom: 3px solid var(--line); margin-top: 18px; position: relative; }
+  .bars b { width: 120px; height: 190px; border-radius: 10px 10px 0 0; background: #fff; transform-origin: bottom; --p: 0; transform: scaleY(var(--p)); display: block; }
+  .bars b + b { background: #6d746f; }
+  .bars .eq { position: absolute; top: 4px; left: 0; right: 0; text-align: center; font-size: 40px; font-weight: 700; color: var(--g); }
+  .legend { display: flex; justify-content: center; gap: 34px; font-size: 24px; color: var(--dim); margin-top: 12px; }
+  .legend span { width: 120px; text-align: center; line-height: 1.15; }
+  /* rows */
+  .rows2 { display: flex; flex-direction: column; gap: 22px; margin-top: 36px; }
+  .row { border-radius: 26px; background: var(--card); border: 2.5px solid var(--line); padding: 26px 34px; display: flex; align-items: center; gap: 28px; }
+  .row .ic { width: 70px; height: 70px; border-radius: 50%; display: grid; place-items: center; font-size: 42px; font-weight: 700; flex: none; color: #161a18; background: var(--g); line-height: 1; }
+  .row .ic.no { background: var(--r); }
+  .row h4 { font-size: 48px; font-weight: 700; line-height: 1.1; }
+  .row p { font-size: 32px; color: var(--dim); margin-top: 4px; }
+  .row .arrow { margin-left: auto; font-size: 46px; font-weight: 700; white-space: nowrap; }
+  .tight { gap: 16px; margin-top: 28px; } .tight .row { padding: 16px 30px; } .tight h4 { font-size: 44px; } .tight p { font-size: 29px; margin-top: 0; } .tight .ic { width: 62px; height: 62px; font-size: 36px; }
+  .strike { position: relative; display: inline-block; }
+  .strike::after { content: ""; position: absolute; left: -6px; top: 54%; height: 8px; border-radius: 4px; background: var(--r); width: calc((100% + 12px) * var(--p, 0)); }
+  /* captions */
+  #cap { position: absolute; left: 0; right: 0; top: 968px; height: 80px; text-align: center; font-size: 52px; font-weight: 700; line-height: 80px; letter-spacing: -.005em;
+         text-shadow: 0 0 10px #000c, 0 3px 6px #000a; white-space: nowrap; }
+</style></head>
+<body>
+<!-- 1 · hook (on-screen text intentionally differs from the spoken line) -->
+<div class="scene" data-in="24.43" data-out="28.33"><div class="center">
+  <div class="big"><span class="w" data-in="24.47">Does</span> <span class="w" data-in="24.58">exercise</span><br><span class="w" data-in="24.72">make</span> <span class="w" data-in="24.84">colds</span><br><span class="w y" data-in="25.0" data-fx="pop">last longer?</span></div>
+  <div class="label" style="margin-top:46px" data-in="26.6">a fitness coach checks the research</div>
+</div></div>
+
+<!-- 2 · scope -->
+<div class="scene" data-in="28.38" data-out="65.06">
+  <div class="label" data-in="28.38">The scope</div>
+  <div class="scope">
+    <svg viewBox="0 0 340 600" data-in="28.63">
+      <g style="--p:0" data-p="29.93">
+        <circle cx="170" cy="105" r="78" style="fill:color-mix(in srgb, #ffe01a calc(var(--p) * 100%), #4a514c)"/>
+      </g>
+      <g style="--p:0" data-p="31.88"><path d="M40 600 V330 C40 262 92 226 170 226 C248 226 300 262 300 330 V600 Z" style="fill:color-mix(in srgb, #2a302c calc(var(--p) * 100%), #4a514c)"/></g>
+      <line x1="0" y1="205" x2="340" y2="205" stroke="#fff" stroke-width="5" stroke-dasharray="14 12" data-in="29.73"/>
+    </svg>
+    <div class="rows">
+      <div data-in="29.93"><h3 class="y">Neck up</h3><p data-in="29.08" style="color:#fff">Colds only</p></div>
+      <div data-in="31.88"><h3 class="dim">Neck down</h3><p data-in="33.03">Probably just rest</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- 4 · the study -->
+<div class="scene" data-in="65.07" data-out="102.37">
+  <div class="label" data-in="65.17"><span class="y" data-in="66.02">1998</span> study</div>
+  <div class="group" data-in="67.77">
+    <div><div class="who">Group 1</div><div class="num" data-in="68.72">40 min</div><div class="what" data-in="69.67">supervised cardio</div></div>
+    <div class="right" data-in="70.67"><div class="week"><i class="on" data-p="70.67"></i><i></i><i class="on" data-p="70.82"></i><i></i><i class="on" data-p="70.97"></i><i></i><i class="on" data-p="71.12"></i></div><small>every other day</small></div>
+  </div>
+  <div class="group" data-in="70.9">
+    <div><div class="who">Group 2</div><div class="num dim" data-in="71.39">None</div></div>
+    <div class="right"><div class="week"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><small>no exercise</small></div>
+  </div>
+</div>
+
+<!-- 5 · result -->
+<div class="scene" data-in="102.42" data-out="110.78">
+  <div class="label" data-in="102.47">The result</div>
+  <div class="mid" style="margin-top:22px"><span class="w" data-in="104.52">Didn't help.</span> <span class="w dim" data-in="105.37">Didn't hurt.</span></div>
+  <div class="charts">
+    <div class="chart" data-in="106.87"><h4>Symptom severity</h4><div class="bars"><b data-p="107.07"></b><b data-p="107.58"></b><div class="eq" data-in="108.63" data-fx="pop">= the same</div></div><div class="legend"><span>cardio</span><span>no exercise</span></div></div>
+    <div class="chart" data-in="109.33"><h4>Recovery time</h4><div class="bars"><b data-p="109.43" style="height:150px"></b><b data-p="109.58" style="height:150px"></b><div class="eq" data-in="110.13" data-fx="pop">= the same</div></div><div class="legend"><span>cardio</span><span>no exercise</span></div></div>
+  </div>
+</div>
+
+<!-- 6 · reassurance -->
+<div class="scene" data-in="110.83" data-out="126.75"><div class="center">
+  <div class="mid dim" data-in="111.03">Scared you'll<br><span class="strike" data-p="116.97" style="color:#fff">overwork your body?</span></div>
+  <div class="mid" style="margin-top:50px" data-in="116.92">You don't have to be<br><span class="y">as afraid</span> of that.</div>
+</div></div>
+
+<!-- 7 · gaps in the data -->
+<div class="scene" data-in="126.8" data-out="132.08">
+  <div class="label" data-in="126.85">What I couldn't find</div>
+  <div class="cards">
+    <div class="card" data-in="127.1"><svg viewBox="0 0 100 100" style="stroke:#8a918c"><circle cx="56" cy="16" r="9"/><path d="M54 30 44 56 58 70 54 92M44 56 30 74M54 32 70 46 82 44M54 32 38 44"/></svg><h4 class="dim">Walking</h4><div class="tag qtag" data-in="129.25" data-fx="pop">no studies</div></div>
+    <div class="card" data-in="127.1" style="border-color:#4d5a50"><svg viewBox="0 0 100 100" style="stroke:#86efa0"><path d="M50 84C22 62 8 46 8 30 8 16 19 8 30 8c9 0 16 5 20 12 4-7 11-12 20-12 11 0 22 8 22 22 0 16-14 32-42 54Z"/><path d="M8 44h22l8-14 12 28 8-14h34" stroke-width="6"/></svg><h4>Cardio</h4><div class="tag" style="background:var(--g);color:#161a18">studied</div></div>
+    <div class="card" data-in="127.1"><svg viewBox="0 0 100 100" style="stroke:#8a918c"><path d="M26 50h48M14 34v32M26 26v48M74 26v48M86 34v32"/></svg><h4 class="dim">Lifting</h4><div class="tag qtag" data-in="129.8" data-fx="pop">no studies</div></div>
+  </div>
+</div>
+
+<!-- 8 · the joke -->
+<div class="scene" data-in="132.13" data-out="145.68"><div class="center">
+  <div class="group" style="flex-direction:column;align-items:flex-start;height:auto;width:720px;gap:10px;padding:44px 50px;text-align:left" data-in="132.13">
+    <div class="who y">New study · recruiting</div>
+    <div class="num" style="font-size:76px;margin-top:8px" data-in="132.88">Participants: 1</div>
+    <div class="what dim" style="font-size:40px" data-in="133.58">me, currently sick</div>
+  </div>
+</div></div>
+
+<!-- 9 · advice -->
+<div class="scene" data-in="145.73" data-out="170.5">
+  <div class="label" data-in="145.78">My advice as a fitness coach</div>
+  <div class="mid" style="margin-top:26px" data-in="148.43">Sick <span class="y">above the neck?</span></div>
+  <div class="rows2" style="margin-top:50px">
+    <div class="row" data-in="151.73"><div class="ic">✓</div><div><h4>Feel like it</h4></div><div class="arrow g" data-in="152.03">cardio is fine</div></div>
+    <div class="row" data-in="154.23"><div class="ic" style="background:#4a514c;color:#fff">–</div><div><h4>Not feeling it</h4></div><div class="arrow dim" data-in="157.17">just don't</div></div>
+  </div>
+</div>
+
+<!-- 11 · what I'm doing -->
+<div class="scene" data-in="170.57" data-out="999">
+  <div class="label" data-in="170.62">What I'm doing</div>
+  <div class="rows2 tight">
+    <div class="row" data-in="174.1"><div class="ic no">✕</div><div><h4>The gym</h4><p data-in="175">not getting other people sick</p></div></div>
+    <div class="row" data-in="181.83"><div class="ic">✓</div><div><h4>Walking pad</h4><p>extra steps</p></div></div>
+    <div class="row" data-in="183.68"><div class="ic">✓</div><div><h4>Dog walks</h4><p>a lot more of them</p></div></div>
+    <div class="row" data-in="186.37"><div class="ic">✓</div><div><h4>Calisthenics</h4><p>at home</p></div></div>
+  </div>
+</div>
+
+<div id="cap"></div>
+<script src="out/data.js"></script>
+<script>
+const clamp = (x) => Math.min(1, Math.max(0, x)), ease = (x) => 1 - Math.pow(1 - clamp(x), 3);
+const back = (x) => { x = clamp(x); const c = 1.9; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+// captions: short lowercase chunks, like the reference
+const CH = []; { let cur = null;
+  (window.WORDS || []).forEach((w, i, a) => {
+    const txt = w.w.replace(/["“”]/g, '').replace(/[.,]+$/, '').toLowerCase().replace(/^i(\b|')/, 'I$1');
+    if (!cur) { cur = { t0: w.t0, t1: w.t1, s: txt }; CH.push(cur); } else { cur.s += ' ' + txt; cur.t1 = w.t1; }
+    const next = a[i + 1], n = cur.s.split(' ').length;
+    if (!next || /[.?!,]$/.test(w.w.replace(/"/g, '')) || n >= 3 || cur.s.length > 13 || next.t0 - w.t1 > 0.3 || (n >= 2 && cur.s.length + next.w.length > 16)) cur = null;
+  });
+  CH.forEach((c, i) => { c.end = CH[i + 1] ? Math.min(CH[i + 1].t0, c.t1 + 0.6) : c.t1 + 0.5; });
+}
+const cap = document.getElementById('cap');
+const SEG = (window.SEGS || {segs: []}).segs;
+const M = (src) => { if (src >= 900) return Infinity; for (const g of SEG) { if (src < g.a) return g.out; if (src < g.b) return g.out + src - g.a; } const l = SEG[SEG.length - 1]; return l ? l.out + l.b - l.a : src; };
+for (const el of document.querySelectorAll('[data-in],[data-p]')) { if (el.dataset.in) el._in = M(+el.dataset.in); if (el.dataset.out) el._out = M(+el.dataset.out); if (el.dataset.p) el._p = M(+el.dataset.p); }
+// sound-effect cue list for the renderer: scene changes whoosh, pops pop, cards/rows tick, bars rise
+window.SFX = () => { const ev = [];
+  for (const el of document.querySelectorAll('[data-in]')) {
+    if (el.classList.contains('scene')) { if (el._in > 0.3) ev.push({ t: el._in, k: 'whoosh', pr: 3 }); continue; }
+    if (el.dataset.fx === 'pop') ev.push({ t: el._in, k: 'pop', pr: 2 });
+    else if (el.matches('.card,.row,.group,.chart,.mid,.scope .rows > div,.num')) ev.push({ t: el._in, k: 'tick', pr: 1 });
+  }
+  for (const el of document.querySelectorAll('.bars b:first-child,.strike')) ev.push({ t: el._p, k: 'rise', pr: 2 });
+  ev.sort((a, b) => a.t - b.t || b.pr - a.pr);
+  const out = []; for (const e of ev) { const l = out[out.length - 1]; if (l && e.t - l.t < 0.16) { if (e.pr > l.pr) out[out.length - 1] = e; } else out.push(e); }
+  return out; };
+window.renderAt = (t) => {
+  for (const el of document.querySelectorAll('[data-in]')) {
+    const a = el._in, out = el._out == null ? Infinity : el._out;
+    if (el.classList.contains('scene')) { el.style.opacity = t >= a && t < out ? clamp((t - a) / 0.12) * (1 - clamp((t - (out - 0.15)) / 0.15)) : 0; continue; }
+    const k = (t - a) / 0.38;
+    el.style.opacity = ease(k * 1.6);
+    if (el.tagName !== 'line') el.style.transform = el.dataset.fx === 'pop' ? `scale(${k <= 0 ? 0.6 : 0.6 + 0.4 * back(k)})` : `translateY(${(1 - ease(k)) * 26}px)`;
+  }
+  for (const el of document.querySelectorAll('[data-p]')) el.style.setProperty(el.dataset.var || '--p', ease((t - el._p) / 0.45));
+  const c = CH.find((x) => t >= x.t0 - 0.03 && t < x.end);
+  cap.textContent = c ? c.s : '';
+};
+renderAt(parseFloat(new URLSearchParams(location.search).get('t') || '0'));
+</script>
+</body></html>

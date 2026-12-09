@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dailies</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%234fd8cb'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="top">
+  <div class="brand"><span class="mark"></span>Dailies</div>
+  <select id="projectSel" aria-label="Project"></select>
+  <button id="newProject" class="ghost">+ New project</button>
+  <span class="spacer"></span>
+  <button id="agent" class="pill" type="button"><i></i><span></span></button>
+</header>
+
+<div id="welcome" hidden>
+  <h1>Make a video by talking about it.</h1>
+  <p>Create a project, drop in your footage, describe the video. Claude cuts a draft; you mark it up right on the frame; Claude cuts the next one.</p>
+  <button class="primary" id="welcomeNew">Create your first project</button>
+</div>
+
+<main id="app" hidden>
+  <aside id="bin">
+    <section class="briefbox">
+      <h3>Brief <small id="briefState"></small></h3>
+      <textarea id="brief" placeholder="What video are we making? Audience, length, format (9:16, 16:9…), tone, must-have moments, references…"></textarea>
+    </section>
+    <section class="stylebox">
+      <h3>Style <button id="styleChoose" class="link">Choose</button></h3>
+      <div id="styleNow"></div>
+    </section>
+    <section class="media">
+      <h3>Media <button id="reveal" class="link" title="Open this project's assets folder in Finder — files you put there show up here">Open folder</button></h3>
+      <div id="drop" tabindex="0" role="button"><b>Drop files or folders</b><span id="dropHint">or click to choose</span><input id="filePick" type="file" multiple hidden></div>
+      <ul id="assets"></ul>
+    </section>
+    <section class="exports">
+      <h3>Exports folder <button id="exportChange" class="link">Change</button></h3>
+      <div id="exportDir"></div>
+    </section>
+  </aside>
+
+  <section id="center">
+    <div id="verbar"><button id="arollTab" hidden title="Cut your talking takes together before the revision pass">A roll</button><div id="versions"></div><span id="draftMeta"></span></div>
+    <div id="aroll" hidden>
+      <div id="arSetup"></div>
+      <div id="arEditor" hidden>
+        <div id="arStage"><div id="arScreen" title="Play / pause (Space)"><video id="arV0" playsinline preload="auto"></video><video id="arV1" playsinline preload="auto"></video></div></div>
+        <div id="arBar">
+          <button id="arPlay" title="Play / pause (Space)">▶</button>
+          <span id="arClock">0:00.00 / 0:00.00</span>
+          <button id="arSplit" title="Split the clip at the playhead (S)">Split</button>
+          <button id="arUndo" class="ghost" title="Undo (⌘Z)">Undo</button>
+          <button id="arRedo" class="ghost" title="Redo (⇧⌘Z)">Redo</button>
+          <span class="spacer"></span>
+          <label title="How much room is left before and after speech where a silence is cut. Clips you trimmed by hand keep their edges.">Silence padding <input id="arPad" type="number" min="0" max="500" step="10"> ms</label>
+          <label>Zoom <input id="arZoom" type="range" min="6" max="400" step="1"></label>
+          <button id="arFit" class="ghost" title="Show the whole cut">Fit</button>
+        </div>
+        <div id="arScroll"><div id="arTrack"></div></div>
+        <div id="arTakes"></div>
+      </div>
+    </div>
+    <div id="review">
+    <div id="stagewrap">
+      <div id="stage" hidden>
+        <video id="video" playsinline preload="auto"></video>
+        <div id="safe" hidden aria-hidden="true"></div>
+        <svg id="overlay" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+      <div id="empty" hidden></div>
+    </div>
+    <div id="toolbar">
+      <div class="group" id="tools">
+        <button data-tool="rect" title="Box (R)"><svg viewBox="0 0 20 20"><rect x="3" y="5" width="14" height="10" rx="1"/></svg></button>
+        <button data-tool="ellipse" title="Circle (O)"><svg viewBox="0 0 20 20"><ellipse cx="10" cy="10" rx="7" ry="5.5"/></svg></button>
+        <button data-tool="arrow" title="Arrow (A)"><svg viewBox="0 0 20 20"><path d="M4 16 15 5M8 5h7v7"/></svg></button>
+        <button data-tool="pen" title="Freehand (P)"><svg viewBox="0 0 20 20"><path d="M3 15c3-8 5 3 7-3s3-6 7-5"/></svg></button>
+      </div>
+      <div class="group" id="colors"></div>
+      <button id="undo" class="ghost" title="Undo last shape (⌘Z)" disabled>Undo</button>
+      <span id="hint"></span>
+    </div>
+    <div id="transport">
+      <button id="stepBack" title="Previous frame (←)">◂</button>
+      <button id="play" title="Play / pause (Space)">▶</button>
+      <button id="stepFwd" title="Next frame (→)">▸</button>
+      <span id="clock">0:00.00 / 0:00.00</span>
+      <span class="spacer"></span>
+      <button id="safeBtn" title="Show where Instagram / TikTok cover the video (Z)">Dead zones: off</button>
+      <select id="speed" title="Playback speed"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
+      <button id="mute" title="Mute (M)">Sound on</button>
+    </div>
+    <div id="timeline"><div id="track"><div id="markers"></div><div id="playhead"></div></div></div>
+    </div>
+  </section>
+
+  <aside id="notes">
+    <div id="arollSide" hidden></div>
+    <div id="notesBody">
+    <h3 id="notesTitle">Notes</h3>
+    <div id="changes" hidden></div>
+    <div id="composer" hidden>
+      <div class="row">
+        <button id="composeTime" class="chip" title="Jump to this note's moment">0:00.00</button>
+        <span id="composeShapes"></span>
+        <span class="spacer"></span>
+        <label class="check"><input type="checkbox" id="general"> Whole video</label>
+      </div>
+      <textarea id="noteText" placeholder="Draw on the frame, or just type a note about this moment… Type @ to point at a file or folder."></textarea>
+      <div class="row">
+        <button id="pathBtn" class="ghost" type="button" title="Point Claude at a file or folder — or just type @ in the note">@ File or folder</button>
+        <button id="cancelNote" class="ghost" hidden>Cancel</button>
+        <span class="spacer"></span>
+        <button id="saveNote" class="secondary">Add note <kbd>⌘↵</kbd></button>
+      </div>
+    </div>
+    <div id="noteList"></div>
+    <footer id="sendbar"></footer>
+    </div>
+  </aside>
+</main>
+
+<dialog id="newDialog">
+  <form method="dialog" id="newForm">
+    <h2>New project</h2>
+    <label>Name<input id="newName" required maxlength="80" placeholder="e.g. Spring launch reel" autocomplete="off"></label>
+    <label>Style<select id="newStyle"></select></label>
+    <label>What video are we making?<textarea id="newBrief" rows="6" placeholder="You can refine this later. Audience, length, format, tone, the story beats…"></textarea></label>
+    <div class="row"><span class="spacer"></span><button type="button" class="ghost" id="newCancel">Cancel</button><button class="primary" value="ok">Create project</button></div>
+  </form>
+</dialog>
+<dialog id="agentDialog">
+  <h2>Who picks up your notes</h2>
+  <p id="agentNow"></p>
+  <label class="check big"><input type="checkbox" id="autoStart"> <span><b>Start Claude automatically</b><br>When you send notes or ask for a draft and no session is listening, Dailies starts Claude in the background for that request. One at a time: a second project waits its turn.</span></label>
+  <p class="fine">It runs unattended on this Mac and may run commands (ffmpeg, renders) and edit files in the Dailies repo. It cannot use paid generation tools, and if it needs a decision it stops and tells you here. A session you started yourself still gets requests first.</p>
+  <div class="row"><span class="spacer"></span><button type="button" class="secondary" id="agentClose">Done</button></div>
+</dialog>
+<dialog id="styleDialog"><div id="styleBody"></div></dialog>
+<div id="pathPop" hidden></div>
+<div id="toast" hidden></div>
+<script src="aroll-core.js"></script>
+<script src="app.js"></script>
+<script src="aroll.js"></script>
+<script src="paths.js"></script>
+</body>
+</html>

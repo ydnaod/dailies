@@ -1,0 +1,56 @@
+{
+  "name": "Storytelling · apartment series",
+  "summary": "Hard-cut white Helvetica captions that follow the story, butter-yellow on the words that carry the beat, and a few oversized Bodoni moments with a red bloom. Match the approved cleaning series, not the alternate tattoo-caption test.",
+  "useFor": "Story-led vlogs and series with B-roll, voice-over and real dialogue: give the viewer a reason to stay, show the work, let the reaction pay it off.",
+  "firstUsed": "cleaning series, parts 1–3 (Nov 2026)",
+  "spec": "STYLE.md — the full spec, plus what was checked against the approved finals. Read it before editing in this style.",
+  "format": { "width": 1080, "height": 1920, "fps": 24, "export": "Design in 1080 × 1920; double every value for a native 2160 × 3840 export. Export 4K after approval and save it in the project's working folder." },
+  "fonts": [
+    { "role": "Body", "family": "Helvetica Neue", "weights": "Bold, 54 px, 62 px line spacing, −0.04 em tracking", "note": "White #FFFFFF. Sentence case, short readable phrases, usually one or two lines" },
+    { "role": "Big time/stakes reveal (“ONE DAY”, “TWO DAYS”)", "family": "Helvetica Neue", "weights": "Condensed Bold, 124 px, −0.01 em tracking", "note": "Butter yellow. Don’t make every highlight huge" },
+    { "role": "Big storytelling beats", "family": "Bodoni 72", "weights": "Bold, 150 px, 140 px line spacing, −0.012 em tracking", "note": "White fill; red bloom only on negative adjectives" },
+    { "role": "Deliberate “uhhh”", "family": "Helvetica Neue", "weights": "Bold Italic, 58 px" },
+    { "role": "Silent reaction “…”", "family": "Helvetica Neue", "weights": "Bold, 86 px (Part 3)" }
+  ],
+  "colors": [
+    { "name": "Text", "hex": "#FFFFFF" },
+    { "name": "Accent / highlight (butter yellow)", "hex": "#FFEC80" },
+    { "name": "Red bloom behind negative words", "hex": "#FF1224" },
+    { "name": "Outline on busy footage", "hex": "#1C1C1F" }
+  ],
+  "layout": [
+    "Talking head: hold one lane close above my hair, not near the bottom",
+    "At the opening, put captions below the existing text hook, not over it",
+    "Part 1 anchors: roughly y=575 under the hook, y=560 for regular speech, y=450 above the hair in the office, y=900 for the oversized apartment sequence. Shot references, not universal coordinates",
+    "Full B-roll + VO: Part 2 stayed centered at x=540, y=960 for the entire reel",
+    "Dialogue: Part 3 opens centered, then anchors captions near whoever is speaking without covering faces. If the speaker is off camera, choose a clear spot",
+    "Change placement for a reason, not on every phrase",
+    "Readability: soft black glow hugging each glyph, centered with no directional shadow and no box behind the text",
+    "On busy footage, add the Part 2/3 charcoal outline: #1C1C1F, 2.5 px (5 px in 4K)",
+    "Check tight pairs like fi at full size; disable that ligature/add a little pair spacing if the strokes collide"
+  ],
+  "motion": [
+    "Most captions hard cut in as spoken. Some land as a complete phrase; others build a word or short chunk at a time",
+    "Lay out the finished line first, then reveal it in place: no re-centering, bouncing, sliding, fading, or highlighting every word",
+    "Group very fast words if a separate reveal would flash by",
+    "Animate only a real emphasis beat: the big yellow accent used a short eased rise of about 5 frames",
+    "The red serif uses glow, not moving letters: bloom #FF1224 behind white letters over about 5 frames",
+    "Break phrases at the spoken thought, not wherever the line fits. “My apartment…” → “is kinda…” is the timing. Don’t attach “is” to the earlier line"
+  ],
+  "sound": [
+    "Keep VO/dialogue on top. Preserve the existing music mix if it’s already working",
+    "Short, quiet SFX on a few story beats: a low boom for “Unkempt”/“Messiness,” a Lego crack for “Unruly,” a whoosh for “ONE DAY,” a pop for an object gag, a chime for a payoff, or a tiny confused sound under a real hesitation",
+    "In these finals, SFX were kept roughly 11–12 dB below the local source mix",
+    "Don’t add a sound for every caption"
+  ],
+  "editing": [
+    "Give the viewer a reason to stay: surprise my wife → the apartment is a mess and time is short → show the work → let her reaction pay it off",
+    "Show the visual that proves the line. In a series, don’t replay all the before shots in the process episode",
+    "Let one cleaning scene play through its transformation before moving on. Use time-lapse or jump cuts within the scene to remove off-camera gaps",
+    "For dialogue, start with later takes, cut flubs and dead air, and keep pauses that actually land the joke",
+    "Hold framing through a continuous thought; save a push-in or graphic for a real reveal",
+    "Verify wording by ear, including meaningful whispers and reactions",
+    "Before export, check the hook doesn’t collide with the captions, the text doesn’t drift or overlap, and the important words and SFX land on the right frames"
+  ],
+  "template": "template/ — render_style.py + render_part3.py + verify.py (the Part 3 caption renderer, copied as-is) and examples/part-1|2|3.captions.json (word timing, positions and the exact style block of each approved final)"
+}
